@@ -1,0 +1,109 @@
+name: Update Changelog from Main
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - CHANGELOG.md
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-changelog-main
+  cancel-in-progress: false
+
+jobs:
+  update-changelog:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Update changelog with pushed commits
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          python - <<'PY'
+          import os
+          import subprocess
+          from datetime import date
+          from pathlib import Path
+
+          before = os.environ["BEFORE_SHA"]
+          after = os.environ["AFTER_SHA"]
+          repository = os.environ["REPOSITORY"]
+          zero_sha = "0" * 40
+
+          if before == zero_sha:
+              revision_range = after
+          else:
+              revision_range = f"{before}..{after}"
+
+          result = subprocess.run(
+              [
+                  "git", "log", "--no-merges", "--format=%H%x09%s",
+                  revision_range,
+              ],
+              check=True,
+              capture_output=True,
+              text=True,
+          )
+
+          commits = []
+          for line in result.stdout.splitlines():
+              sha, subject = line.split("\t", 1)
+              if "[skip changelog]" in subject.lower():
+                  continue
+              short_sha = sha[:7]
+              commit_url = f"https://github.com/{repository}/commit/{sha}"
+              commits.append(f"- {subject} ([{short_sha}]({commit_url}))")
+
+          if not commits:
+              print("No eligible commits found for the changelog update.")
+              raise SystemExit(0)
+
+          changelog_path = Path("CHANGELOG.md")
+          changelog = changelog_path.read_text(encoding="utf-8")
+          marker = "## [Unreleased]"
+          marker_position = changelog.find(marker)
+          if marker_position == -1:
+              raise SystemExit("CHANGELOG.md must contain an [Unreleased] section")
+
+          section_end = changelog.find("\n## ", marker_position + len(marker))
+          if section_end == -1:
+              section_end = len(changelog)
+
+          section = changelog[marker_position:section_end]
+          automatic_heading = (
+              f"### Automatic commit summary - {date.today().isoformat()} - {after[:7]}"
+          )
+
+          automatic_section = (
+              f"\n\n{automatic_heading}\n\n"
+              "The following changes were merged or pushed to `main`:\n\n"
+              + "\n".join(commits)
+          )
+          updated_section = section.rstrip() + automatic_section
+          updated_changelog = changelog[:marker_position] + updated_section + changelog[section_end:]
+          changelog_path.write_text(updated_changelog.rstrip() + "\n", encoding="utf-8")
+          PY
+
+      - name: Commit and push changelog update
+        run: |
+          if git diff --quiet -- CHANGELOG.md; then
+            echo "CHANGELOG.md is already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md
+          git commit -m "docs(changelog): summarize main changes [skip ci]"
+          git push origin HEAD:main
