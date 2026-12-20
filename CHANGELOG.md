@@ -7,20 +7,20 @@ All notable changes to this modified version are documented here.
 This is the first documentation and distribution update prepared for the modified version maintained
 by Luiz Fernandes, based on the repository state of `v2026.5.2`.
 
-### Funcionalidades adicionadas ou alteradas em relação ao projeto original
+### Features added or changed compared with the original project
 
-- Corpos físicos de projetor: corpo padrão, sem corpo e duplicação de objeto ativo.
-- Offset e rotação do emissor.
-- Modelos salvos de projetor com persistência entre sessões.
-- Biblioteca de modelos salvos: salvar, aplicar, atualizar, importar e exportar.
-- Presets de projetor e duplicação com preservação do estado visual.
-- Cones de projeção: visualização, comprimento configurável, escala física e cópia de cones.
-- Contornos de borda exportados para cones de projeção.
-- Informações de tela projetada, incluindo escala e unidades da cena.
-- Arrays de projetores linear, em grade e radial.
-- Controlador editável para arrays vinculados e sincronização de rotação local.
-- Independência de projetores em arrays e preservação de cores em arrays radiais e cones copiados.
-- Painel recolhido **About Projector** para informações da versão modificada.
+- Projector bodies: default body, no body, and active-object duplication.
+- Emitter offset and rotation.
+- Saved projector models with persistence across sessions.
+- Saved-model library: save, apply, refresh, import, and export.
+- Projector presets and duplication with visual-state preservation.
+- Projection cones: preview, configurable length, physical scale, and cone copying.
+- Exported edge outlines for projection cones.
+- Projected-screen information, including scene scale and units.
+- Linear, grid, and radial projector arrays.
+- Editable controller for linked arrays and local-rotation synchronization.
+- Independent array projectors and color preservation for radial arrays and copied cones.
+- Collapsed **About Projector** panel for modified-version information.
 
 - Added clear attribution for the original Projectors project, Jonas Schell, and contributors.
 - Added Luiz Fernandes as maintainer of this modified version and credited the modifications.
