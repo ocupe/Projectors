@@ -3,16 +3,16 @@ id = "projector"
 version = "2026.5.2"
 name = "Projector"
 tagline = "Easy projector creation and modification for Blender"
-maintainer = "Jonas Schell"
+maintainer = "Luiz Fernandes"
 type = "add-on"
 
-website = "https://github.com/Ocupe/Projectors"
+website = "https://github.com/lubasampa/Projectors_addon_blender"
 tags = ["Lighting", "Camera"]
 
 blender_version_min = "4.2.0"
 
 license = ["SPDX:GPL-3.0-or-later"]
-copyright = ["2024 Jonas Schell"]
+copyright = ["2024 Jonas Schell", "Luiz Fernandes (modifications and maintenance)"]
 
 [build]
 paths_exclude_pattern = [

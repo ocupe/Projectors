@@ -9,6 +9,7 @@ import zipfile
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT_DIR / "blender_manifest.toml"
+REQUIRED_DISTRIBUTION_FILES = ("LICENSE", "CREDITS.md")
 
 
 def load_manifest() -> tuple[str, str, list[str]]:
@@ -56,6 +57,11 @@ def build_archive(output_dir: Path) -> Path:
     addon_id, version, exclude_patterns = load_manifest()
     archive_path = output_dir / f"{addon_id}-{version}.zip"
     files_to_package = collect_files(exclude_patterns)
+    packaged_paths = {file_path.relative_to(ROOT_DIR).as_posix() for file_path in files_to_package}
+    missing_files = set(REQUIRED_DISTRIBUTION_FILES) - packaged_paths
+    if missing_files:
+        missing = ", ".join(sorted(missing_files))
+        raise RuntimeError(f"Required legal/credit files missing from package: {missing}")
 
     output_dir.mkdir(parents=True, exist_ok=True)
 

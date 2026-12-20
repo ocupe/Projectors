@@ -1,3 +1,5 @@
+# This modified version preserves the original Projectors project and credits
+# and adds maintenance information for Luiz Fernandes.
 from .helper import get_projectors
 from .projector import RESOLUTIONS, Textures, get_projector_spot
 
@@ -127,6 +129,26 @@ class PROJECTOR_PT_projected_color(Panel):
                      icon='MODIFIER_ON', text='Random Color')
 
 
+class PROJECTOR_PT_about(Panel):
+    bl_label = "About Projector"
+    bl_parent_id = "OBJECT_PT_projector_n_panel"
+    bl_option = {'DEFAULT_CLOSED'}
+    bl_space_type = 'VIEW_3D'
+    bl_region_type = 'UI'
+
+    def draw(self, context):
+        layout = self.layout
+        layout.label(text='Modified version maintained by:')
+        layout.label(text='Luiz Fernandes')
+        layout.separator()
+        layout.label(text='Original project: Projectors')
+        layout.label(text='by Jonas Schell and contributors')
+        layout.label(text='License: GPL-3.0-or-later')
+        layout.operator('wm.url_open', text='Modified version repository', icon='URL').url = (
+            'https://github.com/lubasampa/Projectors_addon_blender'
+        )
+
+
 def append_to_add_menu(self, context):
     self.layout.operator('projector.create',
                          text='Projector', icon='CAMERA_DATA')
@@ -135,6 +157,7 @@ def append_to_add_menu(self, context):
 def register():
     bpy.utils.register_class(PROJECTOR_PT_projector_settings)
     bpy.utils.register_class(PROJECTOR_PT_projected_color)
+    bpy.utils.register_class(PROJECTOR_PT_about)
     # Register create  in the blender add menu.
     bpy.types.VIEW3D_MT_light_add.append(append_to_add_menu)
 
@@ -142,5 +165,6 @@ def register():
 def unregister():
     # Register create in the blender add menu.
     bpy.types.VIEW3D_MT_light_add.remove(append_to_add_menu)
+    bpy.utils.unregister_class(PROJECTOR_PT_about)
     bpy.utils.unregister_class(PROJECTOR_PT_projected_color)
     bpy.utils.unregister_class(PROJECTOR_PT_projector_settings)

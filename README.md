@@ -1,6 +1,11 @@
 # Projector Add-on for Blender
 Simple projector creation and modification for [Blender](https://www.blender.org/).
 
+This repository is a modified version of the original [Projectors](https://github.com/Ocupe/Projectors)
+add-on by Jonas Schell and contributors. It is maintained by Luiz Fernandes, who is responsible for
+the modifications in this repository. The project remains licensed under
+[GPL-3.0-or-later](LICENSE).
+
 ![Projector Add-on for Blender title image](/.github/gifs/title.jpg)
 
 ## What this Add-on can do for you
@@ -46,13 +51,13 @@ When creating a projector (`New`), the add-on opens a setup dialog where you can
   * Apply or delete saved models later
 
 ## Note
-* works with Blender 2.8 and up
+* The manifest declares Blender 4.2.0 as the minimum supported version.
 
 ## Wiki
 * A growing [wiki](https://github.com/Ocupe/Projectors/wiki) to help users with this add-on. If you have problems or feel that something is missing, please feel free to request more content.
 
 ## Installation
-* Download the add-on ZIP from the latest [GitHub Release](https://github.com/lubasampa/Projectors_addon_bledner/releases/latest).
+* Download the add-on ZIP from the latest [GitHub Release](https://github.com/lubasampa/Projectors_addon_blender/releases/latest).
 * Do not use GitHub's **Code** -> **Download ZIP** for installation, because that archive contains repository files used only for development.
 * Open Blender.
 * Go to the User Preferences in the Addon tab.
@@ -60,8 +65,26 @@ When creating a projector (`New`), the add-on opens a setup dialog where you can
 * Activate the add-on by clicking on the checkbox.
 
 ## Releases
-* The latest release is `v2026.4.30`.
-* Pushing a tag like `v2026.4.30` runs the release workflow and generates a clean add-on ZIP as a GitHub Release asset.
+* The latest release represented in this repository is `v2026.5.2`.
+* The ZIP name is generated from the manifest version: `projector-2026.5.2.zip` for this version.
+* A push to `main` alone does not create a GitHub Release. The release workflow runs for a pushed tag matching `v*`, for example `v2026.5.2`, and attaches the generated ZIP to that release.
+* The source corresponding to a distributed release is available from the matching tag, for example:
+  `https://github.com/lubasampa/Projectors_addon_blender/tree/v2026.5.2`.
+
+## Credits and source
+
+The original project is [Projectors](https://github.com/Ocupe/Projectors), by Jonas Schell and contributors.
+This modified version is maintained by Luiz Fernandes. See [CREDITS.md](CREDITS.md) and [LICENSE](LICENSE)
+for the complete attribution and license information. The installable ZIP includes both files.
+
+To build the ZIP locally from the corresponding source checkout, run:
+
+```powershell
+python scripts/build_release.py
+```
+
+The archive is written to `builds/`. The source files used to build it are the files in the same Git tag
+or commit; do not use GitHub's repository **Code** -> **Download ZIP** archive as the install package.
 
 ## Missing something?
 I'm interested and open to suggestions. Let me know how you use the add-on and how it could improve. Open an issue or message me.
